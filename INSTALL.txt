@@ -1,0 +1,1 @@
+Replace all five HTML files in your site folder with these versions. Keep the images folder beside them. Styles are embedded in each page, so the pages no longer depend on style.css. This fixes the missing photo layout rules observed on the hosted site. The original images remain available by clicking the photos. Refresh the page after replacing the files.

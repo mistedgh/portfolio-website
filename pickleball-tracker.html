@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An early team project exploring optical paddle contact measurement and wrist feedback."><title>Pickleball Hit Tracker | Calvin Chee</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#f1f2eb;--ink:#18352e;--line:#ccd2c6;--muted:#5c6b62;--lime:#d4ed8b}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #7a9f31;outline-offset:6px}header{height:88px;margin:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:700 25px 'Space Grotesk',sans-serif;display:flex;align-items:center;gap:18px}.brand span{font:500 14px 'DM Sans',sans-serif;border-left:1px solid var(--line);padding-left:18px}nav{display:flex;gap:36px;font-size:14px}nav a:hover,.text-link:hover{color:#65822c}.hero{padding:68px 6% 0}.eyebrow,.visual-label,.index{font:11px monospace;letter-spacing:1.3px}i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#729643;margin-right:10px}.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(64px,8.8vw,136px);font-weight:500;line-height:1.02;letter-spacing:-6px;margin:33px 0}.hero h1>span{color:#768271}.hero-bottom{display:flex;align-items:center;justify-content:space-between;max-width:900px;padding:0 0 55px}.hero-bottom p{max-width:420px;font-size:17px;line-height:1.65}.button{display:inline-flex;align-items:center;gap:35px;background:var(--ink);color:#fff;padding:18px 25px;font-size:14px;transition:transform .2s,background .2s}.button:hover{background:#365449;transform:translateY(-2px)}.index{border-top:1px solid var(--line);padding:21px 0;display:flex;justify-content:space-between;color:var(--muted)}.section{padding:85px 6%}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-1.8px;font-weight:500}h2{font-size:42px;margin:18px 0 0}h3{font-size:43px;line-height:1.15;margin:22px 0}.featured{display:grid;grid-template-columns:1.07fr 1fr;border:1px solid var(--line)}.visual{background:#1d3932;color:#e4eccd;padding:28px;min-height:620px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:25px 25px}.visual-label{display:flex;justify-content:space-between;gap:16px;font-size:9px;color:#b7c6ad}.visual-label span{color:var(--lime)}.diagram{width:230px;margin:20px auto;text-align:center}.node{border:1px solid #849b7c;background:#203d35;padding:17px;display:flex;flex-direction:column;gap:8px}.node small{font:9px monospace;letter-spacing:1px;color:#b3c3ad}.node strong{font:22px 'Space Grotesk',sans-serif}.node span{font-size:11px}.core{background:var(--lime);color:var(--ink);padding:26px}.core small{color:#566944}.connector{padding:10px;color:#bdcf9c}.project{padding:42px}.project>p,.server p,.about p{line-height:1.75;color:var(--muted);font-size:15px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0}.tags span{font-size:10px;padding:7px 10px;border:1px solid var(--line)}details{border-top:1px solid var(--line);padding:18px 0;font-size:13px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-weight:600}summary::-webkit-details-marker{display:none}details p{color:var(--muted);line-height:1.7;margin-bottom:0}details[open] summary span{transform:rotate(45deg)}.text-link{display:inline-flex;gap:24px;font-size:13px;border-bottom:1px solid currentColor;padding-bottom:8px;margin-top:20px}.server{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:65px 0 0}.server p{max-width:430px}.spec{background:#e4e7dc;padding:32px}.spec .eyebrow{font-size:10px}dl{margin:28px 0}dl div{padding:14px 0;border-top:1px solid #c7cdbf}dt{font:10px monospace;text-transform:uppercase;color:#6c7969;margin-bottom:6px}dd{margin:0;font-size:13px}.rack{display:flex;flex-direction:column;gap:5px}.rack span{padding:10px 14px;background:#263e33;color:#a7b79e;font:9px monospace;display:flex;justify-content:space-between}.rack i{width:5px;height:5px;background:var(--lime)}.about{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:100px}.about h2{font-size:56px}.about p{max-width:470px}.skills>div{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30px 1fr 1fr;gap:12px;align-items:start}.skills>div>span{font:11px monospace;padding-top:5px;color:#78836d}h4{font-size:15px;margin:0}.skills p{font-size:12px;margin:0}.contact{background:var(--ink);color:var(--bg);padding-top:65px}.contact h2{font-size:clamp(55px,6.7vw,96px);line-height:1.06;letter-spacing:-4px}.contact em{font-style:normal;color:var(--lime)}.contact-row{display:flex;justify-content:space-between;align-items:end;margin-top:30px}.contact-row p{font-size:14px;line-height:1.8;color:#b7c4b5}.contact .button{background:var(--lime);color:var(--ink)}footer{display:flex;justify-content:space-between;padding:26px 6%;font:10px monospace;color:var(--muted)}.skip{position:absolute;top:-80px;z-index:9;background:white;padding:15px}.skip:focus{top:0}@media(min-width:1600px){body{max-width:1600px;margin:auto}}@media(max-width:850px){.hero h1{letter-spacing:-3px}.section{padding:60px 6%}.featured,.server,.about{grid-template-columns:1fr;gap:30px}.featured{gap:0}.visual{min-height:530px}.section-heading>.eyebrow{display:none}.server{padding-top:45px}.about{gap:30px}.contact-row{align-items:start;gap:25px}.project{padding:30px}}@media(max-width:550px){header{height:75px}.brand span{display:none}nav{gap:22px;font-size:12px}.hero{padding-top:45px}.hero h1{font-size:clamp(45px,11vw,61px);letter-spacing:-2.5px}.hero-bottom{align-items:start;flex-direction:column;gap:10px;padding-bottom:35px}.hero-bottom p{font-size:15px}.index{font-size:8px;letter-spacing:.4px;gap:20px}h2{font-size:32px}h3{font-size:36px}.visual{padding:20px;min-height:540px}.visual-label{font-size:8px}.skills>div{grid-template-columns:25px 1fr 1.1fr;gap:8px}.contact h2{letter-spacing:-2px}.contact-row{flex-direction:column}footer{font-size:8px;gap:15px}.section{padding-top:48px;padding-bottom:48px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.case-heading{margin:55px 0 30px}.case h1{font:500 clamp(48px,6vw,88px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-3px;margin:22px 0}.lead{max-width:730px;font-size:21px;line-height:1.7;color:var(--muted)}.case-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;margin:55px 0 75px}.case p{line-height:1.8;color:var(--muted)}.case-grid h2{font-size:30px;margin:24px 0 15px}.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:35px}.milestones article{border-top:1px solid var(--line);padding-top:25px}.milestones h3{font-size:28px}.case-next{margin-top:60px;padding-top:35px;border-top:1px solid var(--line)}@media(max-width:800px){.case-grid,.milestones{grid-template-columns:1fr;gap:25px}.case h1{letter-spacing:-2px}.lead{font-size:18px}}
+.project-photo{margin:0}.project-photo a{display:block}.project-photo img{display:block;width:100%;height:auto}.project-photo figcaption{font:11px/1.7 monospace;letter-spacing:.3px;padding:14px 0;color:var(--muted)}.photo-feature{background:#e4e7dc;display:flex;align-items:center;padding:25px}.photo-feature .project-photo{width:100%}.photo-feature img{aspect-ratio:4/5;object-fit:cover}.spec>.project-photo{margin-bottom:24px}.spec>.project-photo img{max-height:280px;object-fit:cover}.build-photos{margin:60px 0}.build-photos h2{margin-bottom:30px}.build-photos>.project-photo img{max-height:650px;object-fit:contain;background:#e4e7dc}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0}.photo-grid img{aspect-ratio:1;object-fit:contain;background:#e4e7dc}.photo-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-grid.two img{aspect-ratio:4/3}@media(max-width:650px){.photo-grid,.photo-grid.two{grid-template-columns:1fr}.photo-feature img{aspect-ratio:4/3}}
+.new-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-bottom:45px}.project-card{padding:32px;border:1px solid var(--line);background:#e8ebe0}.project-card p{color:var(--muted);line-height:1.8}.project-card h3{font-size:34px}.card-number{font:10px/1.7 monospace;letter-spacing:1px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{background:var(--ink);color:var(--bg);padding:3px 7px;font-size:9px}.repo-link{margin-left:20px}.altium-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.photo-slot{margin:0}.photo-slot>div{min-height:230px;background:#e7eade;border:1px dashed #859178;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}.photo-slot strong{font:500 23px 'Space Grotesk',sans-serif}.photo-slot span{font:11px monospace;color:var(--muted)}.photo-slot .slot-index{font-size:28px;color:#7c8b6d}.photo-slot figcaption{font-size:12px;line-height:1.7;color:var(--muted);padding-top:14px}.readme-section{margin-top:75px}.readme-note{font-size:13px}.readme-toggle{border-bottom:1px solid var(--line)}.readme-content{max-height:740px;overflow:auto;overscroll-behavior:auto;padding:28px;background:#fffef9;border:1px solid var(--line);margin-top:20px;line-height:1.75;font-size:14px;overflow-wrap:anywhere}.readme-content h1{font-size:32px;letter-spacing:-1px}.readme-content h2{font-size:25px;letter-spacing:-.6px;margin:35px 0 18px}.readme-content h3{font-size:20px;letter-spacing:-.4px}.readme-content h4{margin:22px 0 12px}.readme-content p{font-size:14px}.readme-content a{text-decoration:underline;color:#315a46}.readme-content img{max-width:100%;height:auto}.readme-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:22px 0;font-size:12px}.readme-content th,.readme-content td{border:1px solid var(--line);padding:10px;min-width:100px;text-align:left}.readme-content th{background:#e8ebe0}.readme-content pre{padding:18px;background:#e8ebe0;overflow:auto;white-space:pre}.readme-content code{font-size:12px}.readme-content ul,.readme-content ol{padding-left:22px}.readme-content li{margin-bottom:7px}.concept-photo img{background:white;padding:16px}.readme-toggle>summary{padding:5px 0}@media(max-width:750px){.new-projects,.altium-gallery{grid-template-columns:1fr}.project-card{padding:25px}.readme-content{padding:16px;max-height:650px}.readme-section .section-heading{align-items:start;flex-direction:column;gap:15px}.repo-link{margin-left:0;display:flex;width:max-content}.readme-content h1{font-size:27px}}
+
+/* Compact project imagery */
+.photo-feature{padding:24px;align-items:start}
+.photo-feature .project-photo{max-width:360px;margin:auto}
+.photo-feature img{width:100%;height:auto;max-height:280px;aspect-ratio:auto;object-fit:contain}
+.spec>.project-photo{max-width:320px;margin:0 auto 22px}
+.spec>.project-photo img{width:100%;height:auto;max-height:200px;object-fit:contain}
+.build-photos>.project-photo{max-width:540px;margin:0 auto 24px}
+.build-photos>.project-photo img{width:100%;height:auto;max-height:320px;object-fit:contain;background:transparent}
+.photo-grid{max-width:880px;margin:24px auto}
+.photo-grid img{width:100%;height:auto;max-height:210px;aspect-ratio:auto;object-fit:contain;background:transparent}
+.photo-grid.two{max-width:820px}
+.photo-grid.two img{width:100%;height:auto;max-height:250px;aspect-ratio:auto;object-fit:contain}
+.concept-photo{max-width:760px;margin:30px auto}
+.concept-photo img{width:100%;height:auto;max-height:280px;object-fit:contain;padding:10px}
+.readme-content img{display:block;width:auto;max-width:100%;height:auto;max-height:260px;object-fit:contain;margin:16px auto}
+.photo-slot>div{min-height:170px}
+@media(max-width:650px){
+.photo-feature .project-photo{max-width:300px}
+.photo-feature img{max-height:220px;aspect-ratio:auto}
+.photo-grid,.photo-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photo-grid img,.photo-grid.two img{max-height:160px}
+.build-photos>.project-photo img{max-height:240px}
+.spec>.project-photo img{max-height:180px}
+.concept-photo img,.readme-content img{max-height:200px}
+}
+@media(max-width:420px){.photo-grid,.photo-grid.two{grid-template-columns:1fr;max-width:280px}.photo-grid img,.photo-grid.two img{max-height:180px}}
+
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">CC <span>Calvin Chee</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact ↗</a></nav></header>
+<main id="main"><section class="section case"><a class="text-link" href="index.html#work">← All projects</a><div class="case-heading"><span class="eyebrow">EMBEDDED VISION / EARLY DEVELOPMENT</span><h1>Pickleball<br>hit tracker</h1><p class="lead">Exploring a removable paddle accessory that estimates contact location and gives wrist feedback for a centered hit.</p></div><div class="tags"><span>Computer vision</span><span>ESP32</span><span>Hardware integration</span><span>Team project</span></div><a class="button" href="https://github.com/mistedgh/pickleball-tracker" target="_blank" rel="noopener">View project on GitHub ↗</a><div class="case-grid"><div><h2>Start with a measurable problem</h2><p>The proposed system uses two cameras near the paddle’s throat to estimate where the ball meets one paddle face. A laptop handles the first processing experiments, while an ESP32 controls wrist vibration.</p><p>The first goal is stationary contact localization, followed by controlled slow impacts. Normal-speed play, onboard processing, and local ML are later goals that depend on measured performance.</p></div><aside class="spec"><span class="eyebrow">PROJECT BASELINE</span><dl><div><dt>Team</dt><dd>Three sophomore ECE students</dd></div><div><dt>Initial spending target</dt><dd>$50 in new parts</dd></div><div><dt>Current stage</dt><dd>Planning and early development</dd></div><div><dt>Results</dt><dd>Performance targets are proposed, not measured</dd></div></dl></aside></div><figure class="project-photo concept-photo"><img src="images/pickleball-camera-concept.png" alt="Front and side concept diagrams of two cameras on one paddle face, showing baseline and contact geometry" loading="lazy"><figcaption>Camera placement concept from the project repository. Not to scale; geometry and clearance require testing.</figcaption></figure><section class="readme-section" aria-labelledby="readme-title"><div class="section-heading"><div><span class="eyebrow">PROJECT DOCUMENTATION</span><h2 id="readme-title">Repository README</h2></div><a class="text-link" href="https://github.com/mistedgh/pickleball-tracker#readme" target="_blank" rel="noopener">Latest on GitHub ↗</a></div><p class="readme-note">Included snapshot from October 28, 2026. This copy is available with the local site; newer changes remain on GitHub.</p><details class="readme-toggle" open><summary>Read the full project plan <span>+</span></summary><div class="readme-content" tabindex="0" role="region" aria-label="Scrollable project README"><h1 dir="auto">Pickleball hit area tracker</h1>
+<h2 dir="auto">1. Project brief</h2>
+<p dir="auto">Build a removable optical accessory that estimates where a ball contacts one pickleball paddle face, reports distance from a chosen center, and gives a short vibration at the player's wrist for a centered contact. Develop it as a three-person sophomore ECE portfolio project, starting with $50 in new spending and progressing toward local machine learning on the paddle accessory.</p>
+<p dir="auto">The recommended first deliverable is a bench prototype with two cameras near the handle-to-face junction, laptop processing, and an adhesive wrist motor controlled by the existing ESP32. Prove stationary contact localization first, then controlled slow impacts. Normal-speed play and fully onboard processing are later milestones that require measured camera and processing performance.</p>
+<h3 dir="auto">Confirmed resources and constraints</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Project baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team</td>
+<td>Three sophomore ECE students</td>
+</tr>
+<tr>
+<td>New spending</td>
+<td>$50 total for the initial build; assumed US dollars</td>
+</tr>
+<tr>
+<td>Available</td>
+<td>Laptop, ESP32 board, paddle, printer</td>
+</tr>
+<tr>
+<td>Printer assumption</td>
+<td>Assumed 3D printer; if it is a paper printer, use a cardboard or scrap-plastic fixture first</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Start immediately; flexible personal project, with an initial demonstrator in approximately four weeks</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>One face initially; both faces are a later extension</td>
+</tr>
+<tr>
+<td>Long-term objective</td>
+<td>Camera processing and ML inference on the paddle accessory; wireless wrist feedback</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">What the project will measure</h3>
+<p dir="auto">Use paddle coordinates in millimeters: x is left/right across the face, y points toward the tip, and z points outward from the active face. Set the origin at a documented target center. Report x, y, radial distance from that center, a centered/off-center/uncertain label, and measurement confidence.</p>
+<p dir="auto">For the first experiment, define a centered contact as being within a configurable 25 mm radius. This is a design choice, not a universal pickleball sweet spot. The geometric center, a player's preferred impact region, and the paddle's best mechanical response may differ. Center proximity alone does not establish spin quality, shot placement, power, or overall shot quality.</p>
+<h3 dir="auto">Scope boundaries</h3>
+<p dir="auto">The first release covers one paddle, a known ball type, controlled indoor lighting, and a fixed camera mount. It includes a data log and a repeatable test. A phone app, custom circuit board, battery sticker, full-speed rallies, and automatic coverage of both faces are deferred. Keep the eventual product concept intact while making each interim demonstration explicit about its operating limits.</p>
+<p dir="auto">Prepared October 28, 2026. All numeric performance thresholds below are proposed engineering targets, not measured results.</p>
+<h2 dir="auto">2. Camera placement and system architecture</h2>
+<p dir="auto">Place both cameras at opposite sides of the throat on the same active face, aimed into an overlapping volume above that face. A pair split between the front and back would generally not see the same approaching ball and would not form the intended stereo pair.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="images/pickleball-camera-concept.png"><img src="images/pickleball-camera-concept.png" alt="Camera placement concept showing two throat cameras on one face and ball contact geometry" style="max-width: 100%;"></a></p>
+<h3 dir="auto">Adjustable mounting experiment</h3>
+<p dir="auto">Start with an adjustable fixture, not a permanent paddle modification. Try lens spacing of 30, 45, and 60 mm, and lens heights of approximately 10, 20, and 30 mm above the face plane, where the paddle shape permits. These are experiment settings, not validated dimensions. Record the actual lens centers, angle, mount mass, and ball clearance for each configuration.</p>
+<p dir="auto">The cameras must see the ball's outline near the center, upper face, sides, and lower face. A lens nearly flush with the paddle looks across the surface at a grazing angle; the throat, edge guard, hand, and ball itself can hide useful information. Raising the lenses can help visibility but increases interference and impact exposure. Check the full volume occupied by the ball, not only the nominal contact point.</p>
+<p dir="auto">Use a removable throat clamp with padding, rounded edges, captive fasteners, strain relief, and indexed camera positions. Avoid drilling the paddle. Keep all testing stationary until the assembly is secure and its protrusions are understood. Document any inaccessible region as a blind zone.</p>
+<h3 dir="auto">First working system</h3>
+<p dir="auto">Camera L and camera R send images to the laptop. The laptop performs calibration, ball detection, paired-view localization, event checking, and center-distance scoring. It sends one compact result command over USB serial to the existing ESP32. The ESP32 drives the wrist motor through a motor driver. USB power and loose cables are acceptable only for the controlled bench demonstration.</p>
+<h3 dir="auto">Final intended system</h3>
+<p dir="auto">Both cameras and the processing electronics sit on the paddle accessory. Local firmware captures images, performs vision or ML inference, estimates contact position, and sends an event to a separate wrist receiver. The receiver drives a reusable motor pod attached with a replaceable adhesive patch. A laptop is used for development, training, and optional data download; it is not required during the final demonstration.</p>
+<h2 dir="auto">3. Feasibility and the experiments that matter</h2>
+<p dir="auto">The difficult problem is seeing and timing a fast ball near contact. ML cannot reconstruct trustworthy measurements from frames that never captured the event. Cheap cameras are useful for learning geometry and collecting slow-contact data; that does not establish suitability for normal play.</p>
+<h3 dir="auto">Frame rate and exposure are different</h3>
+<p dir="auto">The following arithmetic uses an illustrative relative ball speed of 20 m/s. It is an engineering example, not a claim about every pickleball shot. Divide speed by frame rate to obtain the distance traveled between frames.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Capture rate</th>
+<th>Frame interval</th>
+<th>Travel at 20 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 frames/s</td>
+<td>33.3 ms</td>
+<td>667 mm</td>
+</tr>
+<tr>
+<td>60 frames/s</td>
+<td>16.7 ms</td>
+<td>333 mm</td>
+</tr>
+<tr>
+<td>120 frames/s</td>
+<td>8.3 ms</td>
+<td>167 mm</td>
+</tr>
+<tr>
+<td>240 frames/s</td>
+<td>4.2 ms</td>
+<td>83 mm</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">If the usable approach volume is only 200 mm deep, a ball at that speed passes through it in 10 ms. Even 240 frames/s yields only about 2.4 frame intervals across that window. A trajectory fit therefore needs adequate visibility before and after contact, not just a high advertised frame rate.</p>
+<p dir="auto">Motion blur is governed by exposure time. At the same illustrative speed, limiting motion during exposure to 2 mm requires approximately 100 microseconds, or 1/10,000 second. Test whether the camera can achieve useful exposure and contrast under the available lighting. A global shutter reduces rolling-shutter distortion, but does not by itself solve blur or inadequate sampling.</p>
+<h3 dir="auto">Two cameras must observe nearly the same instant</h3>
+<p dir="auto">A 5 ms timing error at 20 m/s corresponds to 100 mm of motion. Two Wi-Fi streams are not synchronized merely because they arrive together. Record frame sequence numbers and timestamps at capture, distinguish them from laptop arrival times, and measure timing uncertainty. Clock alignment and frame buffering both matter.</p>
+<p dir="auto">For slow tests, choose the maximum allowed speed from the measured timing uncertainty. For example, a 20 ms mismatch allows at most 0.25 m/s if the motion-related error allocation is 5 mm. This is only one part of the total error budget. If timing is unknown, restrict paired-view localization to stationary placements.</p>
+<h3 dir="auto">Week one decision</h3>
+<p dir="auto">Keep the throat-mounted concept only if both views resolve the ball at the selected test locations. If it fails, adjust lens height, angle, or baseline. If no usable arrangement exists, record the visibility evidence and try a larger bench fixture or a different optical path. Do not conceal the problem with a classifier trained on a narrow set of easy positions.</p>
+<h2 dir="auto">4. Goal list and acceptance criteria</h2>
+<p dir="auto">All goals start open. Assign one named owner and a reviewer before work begins. Meet the bench goals before committing to normal-speed play. Report failures and rejected measurements along with successful results.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Goal and proposed acceptance criterion</th>
+<th>Priority</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Inventory exact ESP32 variant, printer type, camera options, tools, cables, and delivered prices; remain at or below $50</td>
+<td>Must</td>
+<td>All</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Show usable views of the ball from both throat cameras at 20 selected contact locations; map blind zones</td>
+<td>Must</td>
+<td>C</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Save reproducible calibration and achieve median error at most 10 mm and 90th-percentile error at most 20 mm on held-out stationary placements</td>
+<td>Must</td>
+<td>A</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Display x, y, center distance, confidence, and centered/off-center/uncertain result</td>
+<td>Must</td>
+<td>A</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Deliver one wrist pulse per accepted centered event; no duplicate pulse in 50 repeated command tests</td>
+<td>Must</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Complete 100 controlled contact trials with at least 80% valid coverage; at least 90% correct centered/off-center decisions on eligible valid trials outside the boundary uncertainty band</td>
+<td>Target</td>
+<td>A and C</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Measure true-impact-to-motor-onset latency; target at most 300 ms at the 90th percentile for the slow live demo</td>
+<td>Target</td>
+<td>B</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Run a 10-minute integrated bench session without reset, mount movement, or unlogged data loss</td>
+<td>Must</td>
+<td>All</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Publish a reproducible repository, CAD/fixture files, BOM, plots, failure analysis, and a 60–90 second demo</td>
+<td>Must</td>
+<td>All</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>Train and compare a small ML model against the baseline using session-separated data</td>
+<td>Later</td>
+<td>A</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>Run the complete sensing-to-decision path on the accessory with no laptop or cloud dependency</td>
+<td>Later</td>
+<td>A and B</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>Add a battery-powered wireless wrist pod and validate comfort, runtime, and link reliability</td>
+<td>Later</td>
+<td>B and C</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>Validate faster strokes and the second paddle face with suitable camera coverage and timing</td>
+<td>Stretch</td>
+<td>All</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">Avoid overstating the score</h3>
+<p dir="auto">For a 25 mm centered radius, start with a 10 mm boundary uncertainty band: positions from 15 to 35 mm from the center are boundary cases. Widen that band if the measured error warrants it. Uncertain observations receive no success pulse. Log them explicitly; silence alone cannot distinguish an off-center hit from a missed detection.</p>
+<p dir="auto">Report classification accuracy with its denominator, the uncertain fraction, and total valid coverage. Do not improve the apparent result by quietly discarding difficult contacts. If error remains too large for a 25 mm target region, demonstrate coarse zones until localization improves.</p>
+<h2 dir="auto">5. Parts and a realistic 50 dollar budget</h2>
+<p dir="auto">Borrow two suitable cameras to test geometry immediately. Otherwise, two XIAO ESP32-S3 Sense boards are compact candidates for the prototype and later local-ML experiments. Each supplies one camera; the existing ESP32 operates the wrist motor.</p>
+<p dir="auto">Manufacturer prices checked October 28, 2026 exclude tax and shipping. The delivered total must fit the reserve. Supplies are allowances, not quotations. No purchases have been made.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Planned cost USD</th>
+<th>Purpose or condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laptop, existing ESP32, paddle, printer</td>
+<td>Existing</td>
+<td>0.00</td>
+<td>Reuse; confirm ESP32 model and printer type</td>
+</tr>
+<tr>
+<td>XIAO ESP32-S3 Sense including camera</td>
+<td>2</td>
+<td>27.98</td>
+<td>$13.99 each listed; verify selected package includes camera [S1]</td>
+</tr>
+<tr>
+<td>Adafruit DRV2605L breakout</td>
+<td>1</td>
+<td>7.95</td>
+<td>Motor driver for simple first wiring [S3]</td>
+</tr>
+<tr>
+<td>Adafruit vibrating mini motor disc</td>
+<td>1</td>
+<td>1.95</td>
+<td>Wrist actuator [S4]</td>
+</tr>
+<tr>
+<td>Adhesive, padding, fasteners, print material</td>
+<td>Allowance</td>
+<td>4.00</td>
+<td>Reuse stock where possible</td>
+</tr>
+<tr>
+<td>USB data cables, wire, connectors</td>
+<td>Existing or borrowed</td>
+<td>0.00</td>
+<td>Required; additional purchases consume reserve</td>
+</tr>
+<tr>
+<td>Parts and materials subtotal</td>
+<td></td>
+<td>41.88</td>
+<td>Before delivery charges</td>
+</tr>
+<tr>
+<td>Tax, shipping, and contingency ceiling</td>
+<td></td>
+<td>8.12</td>
+<td>Multiple suppliers may exceed this allowance</td>
+</tr>
+<tr>
+<td>Initial spending ceiling</td>
+<td></td>
+<td>50.00</td>
+<td>Check the actual cart before buying</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">Purchase sequence</h3>
+<p dir="auto">Test near-focus and visibility with one borrowed or purchased camera before buying the second. This stage is a visibility experiment. Check shipping before splitting an order. If the delivered total exceeds $50, borrow the driver or cameras, use stocked driver components, or defer the second board.</p>
+<p dir="auto">The Seeed documentation currently describes camera revisions that may differ between shipments. Record the actual sensor, lens, firmware, focus setting, and resolution. Do not assume an advertised megapixel count implies high-speed capture, synchronization, or suitable close focus. [S1, S2]</p>
+<h3 dir="auto">Alternative parts worth considering</h3>
+<p dir="auto">Borrowed USB webcams simplify laptop capture but may be bulky, unsynchronized, or poor at close focus. Borrowed slow-motion phone video can help offline validation. Stocked MOSFETs, diodes, resistors, and decoupling can replace the breakout for an ERM motor. An LRA needs a suitable driver and different configuration.</p>
+<p dir="auto">For a later funded optical upgrade, investigate a hardware-synchronized global-shutter pair such as an Arducam OV9281 stereo kit. Its published modes differ by kit and resolution; confirm the exact host, driver, trigger support, lens, and total system cost before selecting it. A camera multiplexer that alternates views is not a simultaneous stereo system. [S8]</p>
+<h2 dir="auto">6. Camera software and contact localization</h2>
+<p dir="auto">Build a conventional vision baseline before a neural network. Keep image capture, calibration, ball detection, localization, event logic, and the feedback interface as separate modules so that a future ML detector can replace only the component it improves.</p>
+<h3 dir="auto">Calibration procedure</h3>
+<ol dir="auto">
+<li>Measure the face dimensions and actual ball diameter. Choose and record the origin and center target.</li>
+<li>Calibrate each camera's lens with a printed checkerboard or ChArUco target photographed at varied orientations and relevant distances. Fix focus and exposure where practical before calibration.</li>
+<li>Estimate the relationship between cameras and the paddle using a rigid target. Save the calibration, mount revision, sensor mode, and lens settings together. OpenCV provides the calibration and triangulation functions. [S5]</li>
+<li>Place the actual ball at measured contact locations across the face using a simple fixture. Record both images and known locations. Use this to verify the full mapping and quantify silhouette-related bias.</li>
+<li>Repeat after removing and replacing the mount. If location error rises materially, add mechanical indexing or require recalibration at setup.</li>
+</ol>
+<h3 dir="auto">Practical first algorithm</h3>
+<p dir="auto">Restrict processing to a useful image region. Segment the ball using color where the sensor and lighting permit, or use contrast, edges, and contour shape. Reject tiny objects, impossible apparent sizes, inconsistent paired views, and occluded outlines. Pickleball holes can fragment a mask; test contour filling and fit the outer outline rather than counting bright pixels.</p>
+<p dir="auto">For stationary contacts, use calibration observations collected with the ball physically touching the face to build a lookup or fitted mapping from paired image features to paddle coordinates. Validate on locations that were not used to fit the mapping. This is a constrained contact-plane model; it does not estimate arbitrary airborne ball positions.</p>
+<p dir="auto">For moving balls, reconstruct a 3D center trajectory from genuinely time-aligned views. With a spherical undeformed-ball approximation, contact occurs when the center reaches approximately one ball radius from the face plane; project that center onto the face for the estimated contact point. Verify this estimate against independent evidence because ball deformation, paddle deflection, and silhouette fitting introduce error. The center of a fitted image circle or ellipse is not automatically an exact projection of the physical sphere center.</p>
+<p dir="auto">Do not apply a face-plane homography directly to the image center of an airborne ball. The ball center is above the surface, creating parallax. A contact-constrained calibration and a true 3D trajectory are different models and must be evaluated separately.</p>
+<h3 dir="auto">Event state machine</h3>
+<p dir="auto">Use SEARCH, TRACK, CONTACT_CANDIDATE, CONFIRMED, and COOLDOWN states. A held ball may prove localization, but a hit requires additional temporal evidence such as approach followed by rebound near the surface. If the camera missed that evidence, return uncertain. Start with a 200 ms duplicate-suppression interval and tune it using real events; do not treat a timer as proof of contact.</p>
+<p dir="auto">An optional piezo or accelerometer may mark event timing during development. It does not provide the optical contact location. Keep an optical-only evaluation and a hybrid evaluation separate, and do not describe hybrid performance as purely optical.</p>
+<h2 dir="auto">7. Wrist feedback and electronics</h2>
+<p dir="auto">The first sticker is a small motor in a thin insulating holder, attached with replaceable skin-contact adhesive. The existing ESP32 and motor driver can remain on the bench or on a cuff, with a short flexible wire to the patch. A self-contained wireless sticker also needs a radio, power source, protection, and packaging; it is a later hardware project.</p>
+<h3 dir="auto">First circuit</h3>
+<p dir="auto">Connect the ESP32 to the DRV2605L over I2C, with a common ground and supply/logic levels verified against the exact boards. Connect the ERM motor to the driver's motor outputs and configure ERM mode and drive level for that motor. The DRV2605L supports ERM and LRA actuators, but configuration must match the chosen actuator. [S3, S6]</p>
+<p dir="auto">The reference motor is about 10 mm in diameter and 2.7 mm thick, with a listed current of about 60 mA at 3 V. Budget for startup current and verify the supply. Do not power the motor directly from an ESP32 GPIO. Do not feed USB 5 V into a 3.3 V logic input. Use insulation and wire strain relief. [S4]</p>
+<p dir="auto">If using discrete components instead, use a logic-level N-channel MOSFET as a low-side switch, a gate resistor and pulldown, a flyback diode across the ERM motor, and local supply decoupling. Verify MOSFET conduction at the actual GPIO voltage. This discrete circuit is not the wiring for an LRA or for a differential-output haptic driver.</p>
+<h3 dir="auto">Feedback behavior</h3>
+<p dir="auto">Begin with one 100 ms pulse for a confident centered contact. Off-center and uncertain results produce no wrist pulse; the laptop shows their distinct statuses. Add a startup test pulse and an explicit ready indicator so the wearer knows whether the system is working. Compare 50, 100, and 150 ms durations for detectability and distraction after electrical testing.</p>
+<p dir="auto">Each result message should contain a protocol version, event ID, result, distance in millimeters, confidence, and a timestamp or age. The receiver acknowledges IDs, rejects duplicates, enforces a maximum pulse duration, and times out safely after a disconnect. Start with USB serial. Add BLE only after verifying that the existing ESP32 variant supports it and that the link meets the measured latency requirement.</p>
+<h3 dir="auto">Wearable development</h3>
+<p dir="auto">First test the motor on the bench, then briefly on willing team members using an adhesive intended for skin contact. Keep exposed conductors off the skin and stop if the patch causes discomfort. Charge future batteries off-body. Use a protected cell and a compatible charging circuit; do not assume an onboard charger provides every needed protection. Start with a reusable cuff-mounted electronics pod and a replaceable adhesive motor patch before attempting a fully integrated thin sticker.</p>
+<p dir="auto">Measure power during capture, inference, radio activity, and vibration. Estimate runtime from measured average current and battery capacity with a reserve, then verify it experimentally. Mount mass and balance change are also design measurements, not merely packaging concerns.</p>
+<h2 dir="auto">8. Local machine learning on the accessory</h2>
+<p dir="auto">The long-term architecture should make the sensing-to-decision path local to the paddle. Training can remain on a laptop. Only the small hit-result message needs to cross the wireless link to the wrist. Running a model on the wrist while images are processed on the laptop would not meet this objective.</p>
+<h3 dir="auto">What ML should do</h3>
+<p dir="auto">Start by learning ball presence, ball location, or a confidence score when simple segmentation fails under changing lighting. Keep calibrated geometry for distance estimation where it works. A direct centered/off-center image classifier may learn the fixture or background and may not provide reliable millimeter measurements. A small regression model on paired geometric features is another useful baseline, but its assumptions must be tested on independent sessions.</p>
+<p dir="auto">Candidate first image model: a compact convolutional network using a 64 by 64 or 96 by 96 grayscale crop, with a location or presence output. These are experiment sizes, not a promised frame rate. Begin with one camera on an ESP32-S3, then demonstrate both camera paths and their fusion. Quantize to 8-bit integers if the accuracy remains acceptable and the required operators are supported. Espressif's ESP-DL supports optimized inference on ESP32-S3 and ESP32-P4; the original ESP32 has slower C-based implementations. [S7]</p>
+<h3 dir="auto">Data collection plan</h3>
+<p dir="auto">Start with 300–500 labeled contact events or placements across several sessions. Treat this as a pilot, not a guarantee of sufficient training data. Include centered, off-center, boundary, no-ball, partial-occlusion, motion-blur, and failed-contact cases. Record lighting, speed regime, ball type, mount revision, and sensor settings.</p>
+<p dir="auto">Split data by session, and keep every frame from the same event in the same split. A suggested split is 60% training, 20% validation, and 20% final test by whole sessions. Reserve at least one later recording session as an independent check. For future player or paddle generalization, hold out entire players or paddles. Do not use labels produced by the current tracker as ground truth without independent verification.</p>
+<h3 dir="auto">Embedded progression</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th>Evidence required before advancing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>Measured localization error, coverage, and event accuracy on saved data</td>
+</tr>
+<tr>
+<td>Laptop ML</td>
+<td>Better relevant error or robustness than the baseline on held-out sessions</td>
+</tr>
+<tr>
+<td>One-camera local inference</td>
+<td>Model executes on accessory hardware; measure full capture-to-output latency and memory</td>
+</tr>
+<tr>
+<td>Two-camera local system</td>
+<td>Both streams contribute, capture timing is characterized, fusion runs locally, and the laptop can be disconnected</td>
+</tr>
+<tr>
+<td>Wearable session</td>
+<td>Powered accessory sends real event decisions to the wrist for a documented test duration</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 dir="auto">9. Embedded architecture and performance budget</h2>
+<p dir="auto">Two camera boards provide a practical learning path, but they do not automatically form a synchronized stereo instrument. The final architecture remains a design decision driven by measured timing and image quality.</p>
+<h3 dir="auto">Candidate implementations</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Benefit</th>
+<th>Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two ESP32-S3 camera nodes in one accessory</td>
+<td>Each camera can process its own image; compact features can be sent to a fusion node</td>
+<td>Separate clocks and exposures; inter-board transfer, frame pairing, and fusion must be engineered</td>
+</tr>
+<tr>
+<td>Shared processor with a supported synchronized pair</td>
+<td>Easier to establish simultaneous observations when the camera system supports it</td>
+<td>Likely exceeds the initial budget; host interface, size, power, and mass must be checked</td>
+</tr>
+<tr>
+<td>One-camera embedded milestone</td>
+<td>Fastest way to prove local model execution</td>
+<td>Does not complete the two-camera final architecture</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">For the dual-node path, each node can extract ball location and confidence, then send a timestamped feature packet over a wired link inside the accessory. One node performs fusion and sends the result to the wrist. A shared synchronization wire may help align clocks or timestamp frame edges, but does not automatically synchronize sensor exposure. Normal-speed stereo may require different camera hardware.</p>
+<h3 dir="auto">Measure the whole pipeline</h3>
+<p dir="auto">Record capture waiting time, exposure, transfer, decoding, preprocessing, inference, pairing/fusion, event confirmation, radio delivery, and motor startup. A fast model alone does not establish a fast tracker. Distinguish throughput in frames per second from event latency in milliseconds. Report median and 90th-percentile latency, plus worst observed latency for the test session.</p>
+<p dir="auto">Two 320 by 240 grayscale frames contain 153,600 bytes before buffering, model activations, and application memory. Double buffering doubles just that image-storage requirement. A 96 by 96 grayscale model input contains 9,216 bytes, but the network's working memory can be much larger. Log peak memory and avoid assuming that available PSRAM alone guarantees adequate bandwidth.</p>
+<p dir="auto">Espressif's camera driver documentation warns that some image formats and Wi-Fi activity stress memory bandwidth. Benchmark the exact capture mode with radios enabled, not only a standalone inference example. Pin the driver and model-tool versions used for results. [S9]</p>
+<p dir="auto">For a later portable version, propose a 30-minute session target and a sub-150 ms 90th-percentile feedback target, then revise them using measurements and user testing. Do not commit to a tiny battery or a paddle mass target before weighing components and measuring current. Record bare and modified paddle mass and balance point so the tradeoff is visible.</p>
+<h2 dir="auto">10. Team ownership and a fast build schedule</h2>
+<p dir="auto">Plan around four weeks to the first documented bench demonstrator at roughly 4–6 hours per person per week. This is a planning estimate, not a deadline. Shipping delays and camera visibility may change it. Use two short coordination meetings and one integrated test each week.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Person</th>
+<th>Primary work</th>
+<th>Deliverable</th>
+<th>Reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Vision, calibration, data processing, later ML</td>
+<td>Localization pipeline and reproducible evaluation</td>
+<td>C</td>
+</tr>
+<tr>
+<td>B</td>
+<td>ESP32 firmware, motor drive, protocol, later radio and power</td>
+<td>Haptic subsystem and timing measurements</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mounting, optical coverage, test fixture, documentation</td>
+<td>Adjustable mount, ground-truth method, integration evidence</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Rotate one task each week so everyone can explain the entire system. Keep subsystem ownership for accountability, but review circuits, data labels, and evaluation scripts together.</p>
+<h3 dir="auto">Four week baseline plan</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Work</th>
+<th>Exit evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First 48 hours</td>
+<td>Inventory, define coordinates, borrow or price cameras, sketch mount, make serial command turn on an LED</td>
+<td>Written scope, budget, example command and response</td>
+</tr>
+<tr>
+<td>Week 1</td>
+<td>Test lens placement and close focus, assemble motor circuit, capture paired stationary examples</td>
+<td>Visibility map and safe bench pulse; decide whether geometry is viable</td>
+</tr>
+<tr>
+<td>Week 2</td>
+<td>Calibrate, gather contact locations, implement baseline, build adjustable mount</td>
+<td>Held-out stationary error plot and paired-view logs</td>
+</tr>
+<tr>
+<td>Week 3</td>
+<td>Integrate scoring and wrist output; test controlled slow approaches and impacts if timing permits</td>
+<td>First live demonstration with event logs and latency measurement</td>
+</tr>
+<tr>
+<td>Week 4</td>
+<td>Run independent trials, diagnose failures, clean repository, film demo</td>
+<td>G1–G9 evidence or an explicit list of unmet targets</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">After the first demonstration</h3>
+<p dir="auto">Spend the next stage improving data coverage and comparing a small ML model to the baseline. Then deploy one model locally and measure it before integrating both camera paths. Schedule full-speed experiments, wearable batteries, and a second face only after the necessary hardware and evidence exist.</p>
+<p dir="auto">If only a weekend is available, demonstrate two-view stationary ball placement, a displayed distance, and a wrist pulse. Label it a contact-location proof of concept. Do not rename it a validated impact tracker. A clear, reproducible limited result is a useful portfolio milestone.</p>
+<h3 dir="auto">Shared interface contract</h3>
+<p dir="auto">Freeze millimeter units, coordinate direction, event IDs, result labels, and uncertainty behavior before parallel work. Keep calibration files versioned with hardware revisions. Maintain one integration branch or a simple pull-request workflow; require another teammate to reproduce a result before marking a milestone complete.</p>
+<h2 dir="auto">11. Verification and evidence collection</h2>
+<p dir="auto">Use independent ground truth. The same algorithm that predicts a contact point cannot also provide the labels used to claim its accuracy. Keep calibration locations separate from evaluation locations, and preserve all attempted trials.</p>
+<h3 dir="auto">Test sequence</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Test</th>
+<th>Method</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visibility</td>
+<td>Place a real ball at 20 measured locations, including lower face and edges, viewed by both cameras</td>
+<td>Visible outline, apparent size, occlusion, blind zones</td>
+</tr>
+<tr>
+<td>Static accuracy</td>
+<td>At least 50 held-out placements; include repeated locations after remounting</td>
+<td>x/y error, radial error, median, 90th percentile</td>
+</tr>
+<tr>
+<td>Controlled contact</td>
+<td>At least 100 slow contact attempts after timing is characterized</td>
+<td>True event count, detected count, position error, uncertain cases</td>
+</tr>
+<tr>
+<td>False events</td>
+<td>At least 50 near-misses plus hand movement, background motion, and motor activation</td>
+<td>False events per trial and per minute</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>At least 30 accepted events with independent timing</td>
+<td>Physical contact to vibration onset; median and 90th percentile</td>
+</tr>
+<tr>
+<td>Haptics</td>
+<td>50 repeated/duplicate message tests and a short wear test</td>
+<td>Duplicate rejection, pulse duration, resets, detectability</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>10-minute integrated run, then remove and reinstall mount</td>
+<td>Dropped frames, link loss, drift, temperature observations</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">For stationary labels, use a printed millimeter grid on a sacrificial test surface or a positioning jig referenced to paddle edges. Measure the contact location directly. A grid added to the paddle may change its surface; use it only for controlled bench measurement and remove it for later realistic trials.</p>
+<p dir="auto">For moving contacts, use an independent high-speed reference camera if one can be borrowed, or a repeatable fixture with independently measured contact position. A suspended ball or pendulum does not by itself guarantee the actual contact point. Validate alignment and account for flex. If ground truth cannot resolve the event, record an unknown label rather than inventing one.</p>
+<p dir="auto">For end-to-end latency, a development contact switch or piezo and a separate motor-motion sensor can be logged on the same timing instrument. Command acknowledgments show software delivery, not the instant the wrist actually starts vibrating. Keep the reference timing sensor outside the optical estimator when reporting optical-only performance.</p>
+<h3 dir="auto">Minimum event log</h3>
+<p dir="auto">Store session ID, event ID, mode (static/slow impact/fast impact), camera IDs, capture timestamps, clock uncertainty, frame IDs, calibration version, ground-truth x/y and method, predicted x/y, center distance, confidence, result, rejection reason, send time, acknowledgment, motor onset, and notes. Leave unavailable fields explicitly empty; do not substitute zero.</p>
+<p dir="auto">Plot a paddle heatmap of spatial error, a confusion matrix, error versus speed, and latency distribution. Show results by lighting and camera configuration. Include sample failures and the number of attempts excluded because ground truth was unavailable.</p>
+<h2 dir="auto">12. Risks and design decisions</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Risk</th>
+<th>Early evidence</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Throat view hides the ball</td>
+<td>Coverage grid contains consistent blind regions</td>
+<td>Adjust geometry; narrow the declared operating area or revise optical path</td>
+</tr>
+<tr>
+<td>Contact falls between frames</td>
+<td>No reliable approach/rebound sequence</td>
+<td>Reduce test speed; lengthen usable view; investigate faster synchronized cameras</td>
+</tr>
+<tr>
+<td>Unsynchronized views distort position</td>
+<td>Error grows with speed or frame mismatch</td>
+<td>Quantify timing; reject mismatched pairs; use stationary mode until solved</td>
+</tr>
+<tr>
+<td>Near focus is inadequate</td>
+<td>Ball outline is soft at relevant distances</td>
+<td>Test focus before buying second camera; select suitable lens or move fixture</td>
+</tr>
+<tr>
+<td>Mount shifts or flexes</td>
+<td>Calibration changes after contact/remounting</td>
+<td>Add stiffness and indexing; recalibrate and test repeatability</td>
+</tr>
+<tr>
+<td>Motor resets ESP32</td>
+<td>Voltage dip or reset during pulse</td>
+<td>Use a suitable driver/supply, decoupling, and separate current path</td>
+</tr>
+<tr>
+<td>Success pulse occurs on a near-miss</td>
+<td>Good-looking image without impact evidence</td>
+<td>Tighten event confirmation and confidence; expand negative tests</td>
+</tr>
+<tr>
+<td>ML memorizes the setup</td>
+<td>Good random-frame split, poor new-session result</td>
+<td>Split by session and event; vary backgrounds and lighting</td>
+</tr>
+<tr>
+<td>Budget exceeds $50 delivered</td>
+<td>Cart total consumes shipping reserve</td>
+<td>Borrow parts, use stocked driver components, or stage purchases</td>
+</tr>
+<tr>
+<td>Added mass changes paddle feel</td>
+<td>Balance or comfort changes</td>
+<td>Measure mass and balance; keep electronics near handle where feasible</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 dir="auto">Decisions to record before building</h3>
+<p dir="auto">Fill in these fields as a team: exact ESP32 board; printer type; camera and actual sensor revision; chosen lens spacing and height; target center definition; centered radius; uncertainty band; maximum validated test speed; event-confirmation method; permitted spending; and next milestone date.</p>
+<p dir="auto">For every meaningful decision, record the options, selection, reason, test evidence, owner, and date. Revisit a decision only when new measurements justify it. This gives the final portfolio a clear engineering story.</p>
+<h3 dir="auto">Later expansion to both faces</h3>
+<p dir="auto">The clearest extension is a separate overlapping camera pair for each face, increasing camera count, power, compute, and mass. A two-camera total design with one camera on each face becomes a monocular-per-face system and needs a new localization method. Mirrors or alternative optical arrangements may preserve sensor count but introduce alignment and packaging work. Treat expansion as a new design review, not a small firmware switch.</p>
+<p dir="auto">Keep this version framed as a training and research accessory. Competition use needs a separate review against the applicable current event and equipment rules; no tournament eligibility is claimed. USA Pickleball maintains official rule and equipment resources. [S10]</p>
+<h2 dir="auto">13. Portfolio deliverables and the next actions</h2>
+<p dir="auto">The strongest résumé result will be a working prototype accompanied by measured error, coverage, latency, cost, and an explanation of the tradeoffs. A visible limit, such as slow-speed operation, is useful engineering evidence when it is measured and clearly stated.</p>
+<h3 dir="auto">Repository contents</h3>
+<ul dir="auto">
+<li>README with a brief demo, current capabilities, operating limits, setup steps, and the team's contributions.</li>
+<li>Hardware folder with BOM, wiring diagram, exact board versions, power measurements, and assembly photos.</li>
+<li>Mechanical folder with editable CAD, printable files, mount dimensions, and revision notes.</li>
+<li>Firmware folder with camera and wrist code, dependency versions, and the message protocol.</li>
+<li>Vision folder with calibration, baseline estimator, event logic, and evaluation scripts.</li>
+<li>Data documentation with label definitions, session splits, ground-truth method, and a small shareable sample.</li>
+<li>Results folder with error plots, confusion matrices, timing measurements, and failure examples.</li>
+<li>ML folder added when relevant, with training configuration, model version, quantization details, and embedded benchmarks.</li>
+</ul>
+<h3 dir="auto">Demonstration outline</h3>
+<p dir="auto">In 60–90 seconds, show the mounted cameras and wrist patch, a centered contact, an off-center contact, an uncertain case, and the live distance display. End with measured operating speed, error, coverage, and latency. For the later local-ML milestone, show the laptop disconnected while the complete accessory still makes decisions and drives wrist feedback.</p>
+<h3 dir="auto">Résumé wording after measurement</h3>
+<p dir="auto">Use a statement such as: “Built a two-camera pickleball contact-localization prototype with ESP32 haptic feedback; achieved [measured error] mm median error across [N] held-out trials at [validated speed], with [coverage]% valid detection coverage.” Replace every bracketed field with a measured value before use.</p>
+<p dir="auto">For a later verified milestone: “Deployed a quantized vision model on [processor] in a paddle-mounted accessory, achieving [measured latency] ms end-to-end feedback latency with [measured accuracy] and [measured runtime] minutes of battery operation.” Do not claim local processing until capture, inference, and event decisions all run without the laptop.</p>
+<h3 dir="auto">First 48 hours checklist</h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Confirm the ESP32 model, printer type, available tools, cables, and USB power sources.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Assign A, B, and C to actual teammates and choose the first integration date.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Measure paddle and ball dimensions and define the target center.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Try to borrow two cameras; otherwise verify the delivered first-camera order and total budget.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Sketch or print an adjustable throat fixture and check hand/ball clearance.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Send a serial command from the laptop to the existing ESP32 and acknowledge it; use an LED until the motor circuit is ready.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Capture a ball held at center and at four off-center locations from the proposed camera viewpoints.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Create the shared repository and commit scope, budget, protocol, and experiment photos.</li>
+</ul>
+<h2 dir="auto">14. Sources and technical reading</h2>
+<p dir="auto">These primary sources support the named parts and software capabilities. Prices are snapshots from October 28, 2026; check the selected variant, stock, tax, shipping, and compatibility before ordering. Geometry choices, goals, budget allowances, and the build schedule are project recommendations to be validated experimentally.</p>
+<p dir="auto">[S1] Seeed Studio. XIAO ESP32-S3 Sense product listing. Reference price $13.99; compact camera-board candidate for the staged prototype.<br>
+<a href="https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html" rel="nofollow">https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html</a></p>
+<p dir="auto">[S2] Seeed Studio Wiki. Getting Started with XIAO ESP32-S3 Series. Check the actual camera revision and supplied module before fixing calibration or firmware assumptions.<br>
+<a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/" rel="nofollow">https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/</a></p>
+<p dir="auto">[S3] Adafruit. DRV2605L Haptic Motor Controller, product 2305. Reference price $7.95; breakout for the first haptic circuit.<br>
+<a href="https://www.adafruit.com/product/2305" rel="nofollow">https://www.adafruit.com/product/2305</a></p>
+<p dir="auto">[S4] Adafruit. Vibrating Mini Motor Disc, product 1201. Reference price $1.95; motor dimensions and current examples.<br>
+<a href="https://www.adafruit.com/product/1201" rel="nofollow">https://www.adafruit.com/product/1201</a></p>
+<p dir="auto">[S5] OpenCV. Camera Calibration and 3D Reconstruction. Reference for camera models, calibration, and triangulation.<br>
+<a href="https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html" rel="nofollow">https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html</a></p>
+<p dir="auto">[S6] Texas Instruments. DRV2605L product documentation. Electrical limits and ERM/LRA driver behavior.<br>
+<a href="https://www.ti.com/product/DRV2605L" rel="nofollow">https://www.ti.com/product/DRV2605L</a></p>
+<p dir="auto">[S7] Espressif. ESP-DL Getting Started. Supported inference targets and deployment requirements.<br>
+<a href="https://docs.espressif.com/projects/esp-dl/en/latest/getting_started/readme.html" rel="nofollow">https://docs.espressif.com/projects/esp-dl/en/latest/getting_started/readme.html</a></p>
+<p dir="auto">[S8] Arducam. Multi-Camera Solution. Distinguishes synchronized camera systems from switching adapters and lists kit-specific modes.<br>
+<a href="https://docs.arducam.com/Raspberry-Pi-Camera/Multi-Camera-CamArray/Multi-Camera-CamArray/" rel="nofollow">https://docs.arducam.com/Raspberry-Pi-Camera/Multi-Camera-CamArray/Multi-Camera-CamArray/</a></p>
+<p dir="auto">[S9] Espressif. esp32-camera repository and driver guidance. Capture formats, buffering, and PSRAM considerations.<br>
+<a href="https://github.com/espressif/esp32-camera">https://github.com/espressif/esp32-camera</a></p>
+<p dir="auto">[S10] USA Pickleball. Referee Resources. Entry point for current official rule and equipment resources.<br>
+<a href="https://usapickleball.org/referee/resources/" rel="nofollow">https://usapickleball.org/referee/resources/</a></p></div></details></section><div class="case-next"><a class="button" href="altium.html">Explore the Altium project →</a></div></section></main><footer><span>© 2026 Calvin Chee</span><span>Designed to build. Built to learn.</span><a href="#">Back to top ↑</a></footer></body></html>
