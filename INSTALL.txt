@@ -1,1 +1,13 @@
 Replace all five HTML files in your site folder with these versions. Keep the images folder beside them. Styles are embedded in each page, so the pages no longer depend on style.css. This fixes the missing photo layout rules observed on the hosted site. The original images remain available by clicking the photos. Refresh the page after replacing the files.
+
+Engineering project tracker
+
+1. Add these changes to the default branch of mistedgh/portfolio-website.
+2. In GitHub Project 1, review what can be shared. The synchronization requires a public board. It publishes only GitHub issues in public repositories and their public issue hierarchy. Draft items, private issues, comments, and issue bodies are excluded. The snapshot is public and Git history or caches may retain material that was previously public.
+3. Create a GitHub classic personal access token with read:project only. Add it in the portfolio repository under Settings > Secrets and variables > Actions as PROJECTS_READ_TOKEN. GitHub's automatic GITHUB_TOKEN writes the snapshot branch and needs repository contents write permission. Any branch rules must allow the workflow to create and update project-tracker-data.
+4. Under Actions, open Sync engineering project tracker and select Run workflow on the default branch. Check that the run succeeds and that projects.json exists on project-tracker-data. Subsequent runs are scheduled for 12:08 a.m. Eastern Time daily. GitHub may delay scheduled runs.
+5. Let the existing ZimaOS Git-to-nginx sync pull the default branch and copy index.html, tracker.css, and tracker.js to the site root. Preserve the existing project pages and images. Check the ZimaOS sync log if the updated page does not appear. The tracker reads the public JSON from raw.githubusercontent.com, so subsequent syncs require no website redeploy. If nginx sends a Content Security Policy, allow https://raw.githubusercontent.com in connect-src. Keep the repository public so the website can read the snapshot.
+
+Status names are shown as written on the board. The site uses common labels such as Backlog, In Progress, Blocked, and Done to style and highlight issues. Issues outside the board can appear in the hierarchy with their GitHub issue closure state. Progress counts immediate public sub-issues, with successfully closed issues and Done items counted as completed. Completion dates come from GitHub issue closures or the first daily snapshot that observes a known issue move to Done. An unsuccessful sync keeps the previous public file and timestamp.
+
+Run `node --test scripts/sync-projects.test.mjs` to check the sync logic without GitHub credentials.

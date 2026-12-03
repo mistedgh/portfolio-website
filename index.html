@@ -34,11 +34,57 @@
 }
 @media(max-width:420px){.photo-grid,.photo-grid.two{grid-template-columns:1fr;max-width:280px}.photo-grid img,.photo-grid.two img{max-height:180px}}
 
-</style></head><body>
-<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="#">CC <span>Calvin Chee</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
+</style><link rel="stylesheet" href="tracker.css"><script defer src="tracker.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="#">CC <span>Calvin Chee</span></a><nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
 <main id="main"><section class="hero"><div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><img src="https://cdn.ncsu.edu/brand-assets/logos/ncstate-brick-2x1-blk.png" alt="NC State" width="100" style="display:block;width:100px;height:auto;flex-shrink:0"><div class="eyebrow">COMPUTER ENGINEERING STUDENT<br><span style="display:inline-block;margin-top:7px;color:var(--muted)">NC STATE UNIVERSITY</span></div></div><h1>Calvin Chee.<br><span>Computer<br>engineering.</span></h1><div class="hero-bottom"><p>I’m a computer engineering student at NC State interested in chip design. I enjoy understanding how systems work and solving problems across hardware and software.</p><a class="button" href="#work">Explore my work <b>↓</b></a></div><div class="index">PORTFOLIO / 01 <span>RALEIGH & WINSTON-SALEM, NC</span></div></section>
-<section id="work" class="section"><div class="section-heading"><div><span class="eyebrow">01 / SELECTED WORK</span><h2>Projects & work in progress.</h2></div><span class="eyebrow">HARDWARE + SOFTWARE</span></div>
-<div class="new-projects"><article class="project-card"><div class="card-number">01 / PCB DESIGN <span class="status">LEARNING PROJECT</span></div><h3>Altium board</h3><p>A beginner PCB design project in Altium Designer. A place to document the schematic, layout decisions, and what I learn along the way.</p><div class="tags"><span>Altium Designer</span><span>PCB design</span><span>Learning in progress</span></div><a class="text-link" href="altium.html">View the board project →</a></article><article class="project-card"><div class="card-number">02 / EMBEDDED VISION <span class="status">EARLY DEVELOPMENT</span></div><h3>Pickleball hit tracker</h3><p>A team project exploring camera-based paddle contact measurement and wrist feedback, starting with controlled bench experiments.</p><div class="tags"><span>Computer vision</span><span>ESP32</span><span>Hardware integration</span></div><a class="text-link" href="pickleball-tracker.html">Project brief & README →</a><a class="text-link repo-link" href="https://github.com/mistedgh/pickleball-tracker" target="_blank" rel="noopener">GitHub ↗</a></article></div><article class="featured"><div class="photo-feature"><figure class="project-photo"><a href="images/home-1.jpg" target="_blank" rel="noopener" aria-label="View full image: APU breadboard prototype with ESP32 and jumper wiring"><img src="images/home-1.jpg" alt="APU breadboard prototype with ESP32 and jumper wiring" loading="lazy"></a><figcaption>ON THE BENCH / Audio Processing Unit prototype</figcaption></figure></div><div class="project"><span class="eyebrow">PROJECT / 03</span><h3>Audio Processing Unit.</h3><p>A MagSafe Bluetooth audio accessory for iPhone, designed to bring wired headphones, physical media controls, and ambient audio together.</p><div class="tags"><span>Embedded hardware</span><span>C</span><span>KiCad</span><span>CAD</span></div><details open><summary>The engineering challenge <span>+</span></summary><p>The APU aims to connect wired IEMs through a wireless 3.5 mm output without occupying the phone’s charging port. Microphone mixing adds the possibility of semi-transparent audio.</p></details><details><summary>From prototype to product <span>+</span></summary><p>Development spans breadboard validation, mixed-signal PCB layout, a CAD-designed enclosure, and active DSP microphone mixing. The project is ongoing.</p></details><a class="text-link" href="apu.html">Explore the APU project →</a></div></article>
-<article class="server"><div><span class="eyebrow">PROJECT / 04</span><h3>ZimaOS home server</h3><p>What began as a personal Minecraft server evolved into a home lab for media, web hosting, and home automation.</p><div class="tags"><span>Networking</span><span>Linux</span><span>Computer hardware</span></div><a class="text-link" href="home-server.html">Explore the home server →</a></div><div class="spec"><figure class="project-photo"><a href="images/server-2.jpg" target="_blank" rel="noopener" aria-label="View full image: Home server mini PC with an external hard drive"><img src="images/server-2.jpg" alt="Home server mini PC with an external hard drive" loading="lazy"></a><figcaption>HOME LAB / Mini PC and reused storage</figcaption></figure><span class="eyebrow"><i></i> HOME LAB / CONTINUOUS EXPLORATION</span><dl><div><dt>Current platform</dt><dd>ZimaOS</dd></div><div><dt>Hardware</dt><dd>Mini PC · upgraded RAM · reused HDD</dd></div><div><dt>Explored systems</dt><dd>Proxmox · Ubuntu · Debian derivatives</dd></div><div><dt>Applications</dt><dd>Media · web hosting · automation</dd></div></dl><div class="rack" aria-hidden="true"><span>01 <i></i></span><span>02 <i></i></span><span>03 <i></i></span></div></div></article></section>
+<section id="work" class="section tracker" aria-labelledby="tracker-title">
+  <div class="section-heading tracker-heading">
+    <div><span class="eyebrow">01 / SELECTED WORK</span><h2 id="tracker-title">Engineering project tracker.</h2></div>
+    <a class="text-link" href="https://github.com/users/mistedgh/projects/1">Full GitHub board</a>
+  </div>
+
+  <p id="tracker-message" class="tracker-message" role="status">Loading GitHub Projects…</p>
+  <noscript><p>Enable JavaScript to view the tracker, or use the GitHub board link.</p></noscript>
+  <div id="tracker-data" hidden>
+    <div class="tracker-activity">
+      <div><h3>On the bench</h3><ul id="tracker-active"></ul></div>
+      <div><h3>Recently completed</h3><ul id="tracker-recent"></ul></div>
+    </div>
+    <div class="tracker-repositories">
+      <h3>Repositories</h3>
+      <div class="tracker-controls">
+        <label for="tracker-repo">Repository <select id="tracker-repo"><option value="">All repositories</option></select></label>
+        <label for="tracker-status">Board status <select id="tracker-status"><option value="">All statuses</option></select></label>
+      </div>
+    </div>
+    <p id="tracker-filter-message" class="tracker-message" role="status"></p>
+    <div id="tracker-projects"></div>
+  </div>
+  <p class="tracker-sync" id="tracker-sync" hidden>Last synced <time id="tracker-time"></time></p>
+
+  <details class="tracker-notes">
+    <summary>Build notes &amp; photos <span aria-hidden="true">+</span></summary>
+    <div class="tracker-notes-grid">
+      <article>
+        <a class="tracker-note-photo" href="apu.html"><img src="images/home-1.jpg" alt="APU breadboard prototype with ESP32 and jumper wiring" loading="lazy"></a>
+        <h4><a href="apu.html">Audio Processing Unit</a></h4>
+        <p>A MagSafe Bluetooth audio accessory for iPhone, designed to bring wired headphones, physical media controls, and ambient audio together.</p>
+      </article>
+      <article>
+        <a class="tracker-note-photo" href="home-server.html"><img src="images/server-2.jpg" alt="Home server mini PC with an external hard drive" loading="lazy"></a>
+        <h4><a href="home-server.html">ZimaOS home server</a></h4>
+        <p>What began as a personal Minecraft server evolved into a home lab for media, web hosting, and home automation.</p>
+      </article>
+      <article>
+        <h4><a href="altium.html">Altium board</a></h4>
+        <p>A beginner PCB design project in Altium Designer. A place to document the schematic, layout decisions, and what I learn along the way.</p>
+      </article>
+      <article>
+        <h4><a href="pickleball-tracker.html">Pickleball hit tracker</a></h4>
+        <p>A team project exploring camera-based paddle contact measurement and wrist feedback, starting with controlled bench experiments.</p>
+      </article>
+    </div>
+  </details>
+</section>
 <section id="about" class="section about"><div><span class="eyebrow">02 / THE ENGINEER BEHIND THE WORK</span><h2>Hands on.<br>Always learning.</h2><p>I want to work in chip design, and I enjoy tackling all kinds of engineering problems. My projects take me across circuits, PCB design, embedded programming, computer vision, and server systems.</p><p>My projects are a place to connect theory with practice, work through real constraints, and keep improving.</p></div><div class="skills"><div><span>01</span><h4>Electronics</h4><p>Analog circuit design<br>PCB design with KiCad<br>Learning Altium Designer<br>Electronics soldering</p></div><div><span>02</span><h4>Design & fabrication</h4><p>Fusion 360<br>Parametric CAD<br>Revit & Inventor</p></div><div><span>03</span><h4>Systems & signals</h4><p>Audio & signal processing<br>C programming<br>Networking & server management</p></div></div></section>
 <section id="contact" class="section contact"><span class="eyebrow">03 / GET IN TOUCH</span><h2>Get in touch.</h2><div class="contact-row"><p>Based in Raleigh & Winston-Salem, NC.<br>Reach me on LinkedIn or find my projects on GitHub.</p><div><a class="button" href="https://www.linkedin.com/in/calvinychee/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><br><a class="text-link" href="https://github.com/mistedgh" target="_blank" rel="noopener">GitHub / mistedgh ↗</a></div></div></section></main><footer><span>© 2026 Calvin Chee</span><span>Designed to build. Built to learn.</span><a href="#">Back to top ↑</a></footer></body></html>
