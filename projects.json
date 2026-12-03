@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "syncedAt": "2026-12-03T20:33:41.005Z",
+  "repositories": [
+    {
+      "key": "mistedgh/wearable-sensor",
+      "name": "wearable-sensor",
+      "url": "https://github.com/mistedgh/wearable-sensor",
+      "description": "Custom wearable biometric sensor project for learning basics of sensor interface and mixed-signal design.",
+      "readme": {
+        "url": "https://github.com/mistedgh/wearable-sensor/blob/main/README.md",
+        "excerpt": "Custom wearable biometric sensor project for learning basics of sensor interface and mixed-signal design."
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "I_kwDOWF43zM8AAAABk-mkqw",
+      "title": "Get a sensor working and graph its raw data",
+      "number": 1,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/1",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": null,
+      "children": [
+        "I_kwDOWF43zM8AAAABk-tYAQ",
+        "I_kwDOWF43zM8AAAABk-tg5Q",
+        "I_kwDOWF43zM8AAAABk-tmQQ",
+        "I_kwDOWF43zM8AAAABk-tq8g",
+        "I_kwDOWF43zM8AAAABk-twZQ",
+        "I_kwDOWF43zM8AAAABk-t1Wg",
+        "I_kwDOWF43zM8AAAABk-t59A",
+        "I_kwDOWF43zM8AAAABk-t_XQ"
+      ],
+      "status": {
+        "name": "In progress",
+        "color": "YELLOW"
+      },
+      "phase": "active",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-o_1w",
+      "title": "Build and test an analog signal conditioning circuit",
+      "number": 2,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/2",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": null,
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-qwPQ",
+      "title": "Implement battery power and voltage regulation.",
+      "number": 3,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/3",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": null,
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-q5Kg",
+      "title": "Design, manufacture and assemble a custom PCB",
+      "number": 4,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/4",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": null,
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-rBHw",
+      "title": "Characterize and test the finished device",
+      "number": 5,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/5",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": null,
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-rn2w",
+      "title": "Develop standalone firmware",
+      "number": 6,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/6",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": null,
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-tYAQ",
+      "title": "Decide what biometric data I want to measure",
+      "number": 7,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/7",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Ready",
+        "color": "BLUE"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-tg5Q",
+      "title": "Understand how the sensor physically works",
+      "number": 8,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/8",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-tmQQ",
+      "title": "Research available sensors and read datasheets",
+      "number": 9,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/9",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-tq8g",
+      "title": "Choose a sensor and order components",
+      "number": 10,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/10",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-twZQ",
+      "title": "Connect the sensor to my Raspberry Pi Pico",
+      "number": 11,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/11",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-t1Wg",
+      "title": "Write firmware to acquire raw measurements",
+      "number": 12,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/12",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-t59A",
+      "title": "Transmit measurements to my computer",
+      "number": 13,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/13",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOWF43zM8AAAABk-t_XQ",
+      "title": "Graph and examine the raw sensor data",
+      "number": 14,
+      "url": "https://github.com/mistedgh/wearable-sensor/issues/14",
+      "repo": "mistedgh/wearable-sensor",
+      "parent": "I_kwDOWF43zM8AAAABk-mkqw",
+      "children": [],
+      "status": {
+        "name": "Backlog",
+        "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    }
+  ]
+}
