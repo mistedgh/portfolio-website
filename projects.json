@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-20T10:44:21.786Z",
+  "syncedAt": "2026-12-23T06:00:21.471Z",
   "repositories": [
     {
       "key": "mistedgh/wearable-sensor",
@@ -10,6 +10,16 @@
       "readme": {
         "url": "https://github.com/mistedgh/wearable-sensor/blob/main/README.md",
         "excerpt": "Custom wearable biometric sensor project for learning basics of sensor interface and mixed-signal design."
+      }
+    },
+    {
+      "key": "mistedgh/apu",
+      "name": "apu",
+      "url": "https://github.com/mistedgh/apu",
+      "description": "Audio Processing Personal Project",
+      "readme": {
+        "url": "https://github.com/mistedgh/apu/blob/main/README.md",
+        "excerpt": "The hardware architecture is divided into four distinct subsystems, prioritizing a sub-10mm Z-height footprint."
       }
     }
   ],
@@ -281,6 +291,25 @@
       "status": {
         "name": "Backlog",
         "color": "GREEN"
+      },
+      "phase": "planned",
+      "archived": false,
+      "closed": false,
+      "excluded": false,
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "I_kwDOTtN2ls8AAAABrZdWsA",
+      "title": "Bluetooth audio stutters through Apple EarPods",
+      "number": 1,
+      "url": "https://github.com/mistedgh/apu/issues/1",
+      "repo": "mistedgh/apu",
+      "parent": null,
+      "children": [],
+      "status": {
+        "name": "Ready",
+        "color": "BLUE"
       },
       "phase": "planned",
       "archived": false,
